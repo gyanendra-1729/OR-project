@@ -51,7 +51,11 @@ export default function SpatialZoneMap({
             const cx = Math.min(365, Math.max(35, (z.x / 10) * 340 + 30));
             const cy = Math.min(365, Math.max(35, 370 - (z.y / 10) * 340));
             const ambCount = allocation[idx] ?? 0;
-            const zoneAvg = zoneAvgMap?.[z.id];
+            const zoneAvg =
+              zoneAvgMap?.[z.id] ??
+              zoneAvgMap?.[String(z.id)] ??
+              zoneAvgMap?.[idx] ??
+              zoneAvgMap?.[String(idx)];
             const fillColor = getResponseColor(zoneAvg);
             const isSelected = selectedZoneIdx === idx;
 

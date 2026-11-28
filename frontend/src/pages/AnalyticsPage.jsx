@@ -46,7 +46,7 @@ export default function AnalyticsPage({ zones, erlangC, simResult, optSummary })
       </section>
 
       {/* Baseline vs Optimized */}
-      {optSummary && optSummary.optimal_allocation && (
+      {optSummary && optSummary.optimal_allocation ? (
         <section className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-2">
           <h2 className="text-lg font-semibold text-white">
             Baseline (Central Hub) vs. Optimized Placement
@@ -73,6 +73,15 @@ export default function AnalyticsPage({ zones, erlangC, simResult, optSummary })
               {optSummary.response_time_reduction_pct}% reduction
             </span>
             ).
+          </p>
+        </section>
+      ) : (
+        <section className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-2">
+          <h2 className="text-lg font-semibold text-white">
+            Baseline (Central Hub) vs. Optimized Placement
+          </h2>
+          <p className="text-sm text-slate-400">
+            Comparative response analysis will appear here once optimization is executed.
           </p>
         </section>
       )}

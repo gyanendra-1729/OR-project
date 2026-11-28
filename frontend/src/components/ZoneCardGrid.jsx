@@ -15,7 +15,11 @@ export default function ZoneCardGrid({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {zones.map((zone, idx) => {
           const ambCount = allocation[idx] ?? 0;
-          const zoneAvg = zoneAvgMap?.[zone.id];
+          const zoneAvg =
+            zoneAvgMap?.[zone.id] ??
+            zoneAvgMap?.[String(zone.id)] ??
+            zoneAvgMap?.[idx] ??
+            zoneAvgMap?.[String(idx)];
           const isSelected = selectedZoneIdx === idx;
 
           return (

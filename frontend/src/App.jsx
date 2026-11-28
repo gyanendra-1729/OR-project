@@ -20,16 +20,54 @@ export default function App() {
 
   useEffect(() => {
     async function init() {
+      setLoading(true);
+      setStatusMsg("Connecting to backend & loading initial response metrics...");
       try {
         const data = await fetchZones();
         setZones(data.zones);
-        const initialAlloc = new Array(data.zones.length).fill(1);
+        const count = data.zones.length;
+        setTotalAmbulances(count);
+        const initialAlloc = new Array(count).fill(1);
         setAllocation(initialAlloc);
-        setTotalAmbulances(data.zones.length);
+
+        // Compute initial response times immediately so metrics are visible on load
+        try {
+          const optData = await optimizePlacement({
+            zones: data.zones,
+            total_ambulances: count,
+            on_scene_mins: onSceneMins || 20,
+          });
+          setErlangC(optData.analytical_erlang_c);
+          setOptSummary(optData.optimization);
+          if (optData.optimization?.optimal_allocation) {
+            setAllocation(optData.optimization.optimal_allocation);
+          }
+          if (optData.optimization?.optimal_metrics) {
+            setSimResult(optData.optimization.optimal_metrics);
+          }
+          setStatusMsg("Ready. Initial response metrics loaded.");
+        } catch {
+          // Fallback to evaluation if optimize takes too long or fails
+          try {
+            const evalData = await evaluateAllocation({
+              zones: data.zones,
+              allocation: initialAlloc,
+              on_scene_mins: onSceneMins || 20,
+              sim_hours: 48,
+            });
+            setErlangC(evalData.analytical_erlang_c);
+            setSimResult(evalData.simulation);
+            setStatusMsg("Ready. Baseline metrics loaded.");
+          } catch (evalErr) {
+            console.warn("Initial evaluation fallback failed:", evalErr);
+          }
+        }
       } catch {
         setErrorMsg(
           `Could not reach backend API at ${API_BASE}. Make sure the server is running.`
         );
+      } finally {
+        setLoading(false);
       }
     }
     init();
