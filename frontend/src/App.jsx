@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { evaluateAllocation, fetchZones, optimizePlacement } from "./api/emsApi";
+import { evaluateAllocation, fetchZones, optimizePlacement, API_BASE } from "./api/emsApi";
 import Navbar from "./components/Navbar";
 import AnalyticsPage from "./pages/AnalyticsPage";
 import OptimizerPage from "./pages/OptimizerPage";
@@ -28,7 +28,7 @@ export default function App() {
         setTotalAmbulances(data.zones.length);
       } catch {
         setErrorMsg(
-          "Could not reach FastAPI backend at http://127.0.0.1:8000. Make sure uvicorn is running."
+          `Could not reach backend API at ${API_BASE}. Make sure the server is running.`
         );
       }
     }

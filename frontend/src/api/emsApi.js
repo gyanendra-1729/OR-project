@@ -1,4 +1,6 @@
-const API_BASE = "http://127.0.0.1:8000/api";
+const RAW_API_URL = import.meta.env.VITE_API_URL || "https://or-project-tj4g.onrender.com/api";
+const CLEAN_URL = RAW_API_URL.replace(/\/+$/, "");
+export const API_BASE = CLEAN_URL.endsWith("/api") ? CLEAN_URL : `${CLEAN_URL}/api`;
 
 export async function fetchZones() {
   const res = await fetch(`${API_BASE}/zones`);
