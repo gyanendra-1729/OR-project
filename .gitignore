@@ -20,8 +20,8 @@ wheels/
 .installed.cfg
 *.egg
 .env
-!frontend/.env
-!frontend/.env*
+.env.*
+!.env.example
 .venv
 venv/
 ENV/
